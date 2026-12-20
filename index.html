@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#DC1C24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="MyPets" />
+  <meta name="description" content="MyPets por DailyApps Studio - Cuida, alimenta y gestiona las vacunas de tus mascotas con Emi IA." />
+  <title>MyPets · DailyApps Studio</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== 1. PANTALLA DE CARGA (SPLASH SCREEN) ==================== -->
+  <section id="splash-screen" class="splash-screen" aria-label="Pantalla de bienvenida">
+    <div class="splash-center">
+      <div class="splash-logo-wrap">
+        <img src="logo.png" alt="Logo MyPets" class="splash-logo" />
+      </div>
+      <h1 class="splash-title">MyPets</h1>
+      <p class="splash-subtitle">DAILYAPPS STUDIO</p>
+      <div class="splash-loader" aria-hidden="true">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+
+    <!-- Robot Emi elevado por encima de la marca de agua inferior derecha de Netlify -->
+    <div class="splash-emi-container" role="status">
+      <div class="emi-robot-animated" aria-hidden="true">
+        <svg viewBox="0 0 90 96" class="emi-svg">
+          <line x1="45" y1="18" x2="45" y2="8" stroke="#1D63ED" stroke-width="4" stroke-linecap="round" />
+          <circle cx="45" cy="6" r="5" fill="#22C55E" class="emi-antenna-glow" />
+          <rect x="13" y="30" width="7" height="16" rx="3.5" fill="#1D63ED" />
+          <rect x="70" y="30" width="7" height="16" rx="3.5" fill="#1D63ED" />
+          <rect x="18" y="18" width="54" height="40" rx="18" fill="#FFFFFF" stroke="#1D63ED" stroke-width="4" />
+          <rect x="24" y="25" width="42" height="26" rx="12" fill="#0F172A" />
+          <g class="emi-eyes">
+            <circle cx="36" cy="36" r="4.2" fill="#38BDF8" />
+            <circle cx="37.2" cy="34.8" r="1.4" fill="#FFFFFF" />
+            <circle cx="54" cy="36" r="4.2" fill="#38BDF8" />
+            <circle cx="55.2" cy="34.8" r="1.4" fill="#FFFFFF" />
+          </g>
+          <path d="M39 43 Q45 48 51 43" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <path d="M27 62 C27 58, 63 58, 63 62 L60 82 C59 87, 31 87, 30 82 Z" fill="#1D63ED" />
+          <rect x="36" y="66" width="18" height="10" rx="5" fill="#FFFFFF" opacity="0.92" />
+          <circle cx="41" cy="71" r="2" fill="#22C55E" />
+          <circle cx="49" cy="71" r="2" fill="#38BDF8" />
+          <path d="M26 65 Q15 72 19 80" stroke="#1D63ED" stroke-width="6" stroke-linecap="round" fill="none" />
+          <g class="emi-wave-arm">
+            <path d="M64 65 Q76 56 79 44" stroke="#1D63ED" stroke-width="6" stroke-linecap="round" fill="none" />
+            <circle cx="79" cy="43" r="4.5" fill="#38BDF8" />
+          </g>
+        </svg>
+      </div>
+      <div class="splash-emi-bubble">
+        <span>Bienvenido a MyPets</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. APLICACIÓN PRINCIPAL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Cabecera superior -->
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="logo.png" alt="MyPets" class="header-logo" />
+        <div class="header-titles">
+          <span class="header-app-name">MyPets</span>
+          <span class="header-studio-name">DailyApps Studio</span>
+        </div>
+      </div>
+
+      <button id="open-install-btn" class="install-desktop-btn" type="button" aria-label="Instalar app en tu escritorio">
+        <span class="install-btn-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="7" y="2" width="11" height="20" rx="2.5" fill="#1E293B" />
+            <rect x="8.8" y="4.5" width="7.4" height="14" rx="1" fill="#E2E8F0" />
+            <circle cx="12.5" cy="20.2" r="0.9" fill="#94A3B8" />
+            <path d="M2 12H9M9 12L6.5 9.5M9 12L6.5 14.5" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="install-btn-text">Instalar app en tu<br />escritorio</span>
+      </button>
+    </header>
+
+    <!-- Banner DailyApps Studio -->
+    <div class="banner-wrapper">
+      <a
+        href="https://dailyappsstudio.netlify.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="dailyapps-banner-link"
+        aria-label="Explora el universo de Daily Apps"
+      >
+        <img src="banner-dailyapps.jpg" alt="Universo Daily Apps Studio - Ver todas las apps" class="dailyapps-banner-img" />
+      </a>
+    </div>
+
+    <!-- Aviso global de vacunas próximas -->
+    <div id="global-vaccine-alert" class="global-vaccine-alert hidden" role="alert"></div>
+
+    <!-- ==================== ESCENA DEL JARDÍN AMERICANO ==================== -->
+    <main class="main-content">
+      <div class="yard-header-bar">
+        <div class="yard-title-group">
+          <h2 class="yard-title">🏡 Mi Jardín</h2>
+          <span id="pet-counter-badge" class="pet-counter-badge">0 / 5 mascotas</span>
+        </div>
+        <button id="header-add-pet-btn" class="add-pet-pill-btn hidden" type="button">
+          + Añadir mascota
+        </button>
+      </div>
+
+      <section id="backyard-scene" class="backyard-scene" aria-label="Jardín de mascotas">
+        <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" class="backyard-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#BAE6FD" />
+              <stop offset="65%" stop-color="#E0F2FE" />
+              <stop offset="100%" stop-color="#F0F9FF" />
+            </linearGradient>
+            <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#86EFAC" />
+              <stop offset="18%" stop-color="#4ADE80" />
+              <stop offset="65%" stop-color="#22C55E" />
+              <stop offset="100%" stop-color="#16A34A" />
+            </linearGradient>
+            <linearGradient id="fenceWood" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="50%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="#D97706" />
+            </linearGradient>
+            <linearGradient id="dogRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EF4444" />
+              <stop offset="100%" stop-color="#B91C1C" />
+            </linearGradient>
+            <linearGradient id="catPlush" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFBEB" />
+              <stop offset="100%" stop-color="#FDE68A" />
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="800" height="270" fill="url(#skyGrad)" />
+
+          <g class="yard-sun">
+            <circle cx="715" cy="58" r="34" fill="#FDE047" opacity="0.4" />
+            <circle cx="715" cy="58" r="24" fill="#FACC15" />
+          </g>
+
+          <g class="yard-cloud-1" fill="#FFFFFF" opacity="0.92">
+            <circle cx="135" cy="58" r="20" />
+            <circle cx="158" cy="52" r="25" />
+            <circle cx="182" cy="58" r="19" />
+            <rect x="132" y="58" width="52" height="18" rx="9" />
+          </g>
+          <g class="yard-cloud-2" fill="#FFFFFF" opacity="0.85">
+            <circle cx="445" cy="44" r="16" />
+            <circle cx="465" cy="39" r="21" />
+            <circle cx="486" cy="45" r="15" />
+            <rect x="443" y="45" width="45" height="14" rx="7" />
+          </g>
+
+          <g opacity="0.9">
+            <circle cx="85" cy="145" r="52" fill="#15803D" />
+            <circle cx="130" cy="155" r="42" fill="#166534" />
+            <circle cx="385" cy="148" r="46" fill="#15803D" />
+            <circle cx="430" cy="156" r="38" fill="#16A34A" />
+            <circle cx="670" cy="142" r="56" fill="#15803D" />
+            <circle cx="725" cy="152" r="45" fill="#166534" />
+          </g>
+
+          <g id="american-fence">
+            <rect x="0" y="168" width="800" height="12" fill="#B45309" />
+            <rect x="0" y="226" width="800" height="12" fill="#B45309" />
+            <g fill="url(#fenceWood)" stroke="#B45309" stroke-width="1.5">
+              <path d="M4 256 L4 148 L22 134 L40 148 L40 256 Z" />
+              <path d="M44 256 L44 148 L62 134 L80 148 L80 256 Z" />
+              <path d="M84 256 L84 148 L102 134 L120 148 L120 256 Z" />
+              <path d="M124 256 L124 148 L142 134 L160 148 L160 256 Z" />
+              <path d="M164 256 L164 148 L182 134 L200 148 L200 256 Z" />
+              <path d="M204 256 L204 148 L222 134 L240 148 L240 256 Z" />
+              <path d="M244 256 L244 148 L262 134 L280 148 L280 256 Z" />
+              <path d="M284 256 L284 148 L302 134 L320 148 L320 256 Z" />
+              <path d="M324 256 L324 148 L342 134 L360 148 L360 256 Z" />
+              <path d="M364 256 L364 148 L382 134 L400 148 L400 256 Z" />
+              <path d="M404 256 L404 148 L422 134 L440 148 L440 256 Z" />
+              <path d="M444 256 L444 148 L462 134 L480 148 L480 256 Z" />
+              <path d="M484 256 L484 148 L502 134 L520 148 L520 256 Z" />
+              <path d="M524 256 L524 148 L542 134 L560 148 L560 256 Z" />
+              <path d="M564 256 L564 148 L582 134 L600 148 L600 256 Z" />
+              <path d="M604 256 L604 148 L622 134 L640 148 L640 256 Z" />
+              <path d="M644 256 L644 148 L662 134 L680 148 L680 256 Z" />
+              <path d="M684 256 L684 148 L702 134 L720 148 L720 256 Z" />
+              <path d="M724 256 L724 148 L742 134 L760 148 L760 256 Z" />
+              <path d="M764 256 L764 148 L782 134 L798 148 L798 256 Z" />
+            </g>
+            <rect x="196" y="126" width="16" height="132" rx="3" fill="#D97706" stroke="#92400E" stroke-width="1.5" />
+            <rect x="596" y="126" width="16" height="132" rx="3" fill="#D97706" stroke="#92400E" stroke-width="1.5" />
+          </g>
+
+          <path d="M0 248 Q400 232 800 248 L800 520 L0 520 Z" fill="url(#grassGrad)" />
+          <ellipse cx="400" cy="365" rx="380" ry="95" fill="#4ADE80" opacity="0.28" />
+          <ellipse cx="400" cy="450" rx="390" ry="75" fill="#15803D" opacity="0.16" />
+
+          <g stroke="#15803D" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.65">
+            <path d="M265 290 L261 280 M265 290 L269 279" />
+            <path d="M510 282 L506 272 M510 282 L515 273" />
+            <path d="M350 470 L346 459 M350 470 L355 460" />
+            <path d="M590 462 L586 452 M590 462 L594 451" />
+          </g>
+          <g>
+            <circle cx="295" cy="276" r="4" fill="#FFFFFF" />
+            <circle cx="295" cy="276" r="1.8" fill="#FACC15" />
+            <circle cx="485" cy="268" r="4" fill="#FFFFFF" />
+            <circle cx="485" cy="268" r="1.8" fill="#FACC15" />
+            <circle cx="235" cy="468" r="4.5" fill="#FFFFFF" />
+            <circle cx="235" cy="468" r="2" fill="#FACC15" />
+          </g>
+
+          <!-- Caseta de perro -->
+          <g id="doghouse-illustration" transform="translate(26, 178)">
+            <ellipse cx="95" cy="148" rx="92" ry="16" fill="#14532D" opacity="0.28" />
+            <rect x="18" y="134" width="154" height="12" rx="4" fill="#78350F" />
+            <polygon points="26,134 26,68 95,22 164,68 164,134" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5" />
+            <line x1="27" y1="86" x2="163" y2="86" stroke="#F59E0B" stroke-width="1.5" opacity="0.6" />
+            <line x1="27" y1="104" x2="163" y2="104" stroke="#F59E0B" stroke-width="1.5" opacity="0.6" />
+            <line x1="27" y1="120" x2="163" y2="120" stroke="#F59E0B" stroke-width="1.5" opacity="0.6" />
+            <path d="M68 134 L68 94 A27 27 0 0 1 122 94 L122 134 Z" fill="#451A03" stroke="#92400E" stroke-width="3" />
+            <polygon points="8,74 95,10 182,74 170,84 95,28 20,84" fill="url(#dogRoof)" stroke="#991B1B" stroke-width="2" stroke-linejoin="round" />
+            <g transform="translate(95, 52)">
+              <rect x="-22" y="-7" width="44" height="14" rx="7" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" />
+              <circle cx="-22" cy="-5" r="5" fill="#FFFFFF" />
+              <circle cx="-22" cy="5" r="5" fill="#FFFFFF" />
+              <circle cx="22" cy="-5" r="5" fill="#FFFFFF" />
+              <circle cx="22" cy="5" r="5" fill="#FFFFFF" />
+              <circle cx="0" cy="0" r="3" fill="#EF4444" />
+            </g>
+            <path d="M168 144 L173 132 L195 132 L200 144 Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.5" />
+            <ellipse cx="184" cy="132" rx="11" ry="3" fill="#92400E" />
+          </g>
+
+          <!-- Castillo de gatos -->
+          <g id="cat-castle-illustration" transform="translate(572, 134)">
+            <ellipse cx="105" cy="194" rx="92" ry="16" fill="#14532D" opacity="0.28" />
+            <rect x="18" y="176" width="174" height="14" rx="6" fill="#EA580C" stroke="#9A3412" stroke-width="2" />
+            <rect x="42" y="108" width="18" height="68" fill="#E7E5E4" stroke="#A8A29E" stroke-width="1.5" />
+            <rect x="148" y="88" width="18" height="88" fill="#E7E5E4" stroke="#A8A29E" stroke-width="1.5" />
+            <rect x="96" y="54" width="18" height="62" fill="#E7E5E4" stroke="#A8A29E" stroke-width="1.5" />
+            <g stroke="#A8A29E" stroke-width="1.4">
+              <line x1="42" y1="122" x2="60" y2="126" />
+              <line x1="42" y1="138" x2="60" y2="142" />
+              <line x1="42" y1="154" x2="60" y2="158" />
+              <line x1="148" y1="104" x2="166" y2="108" />
+              <line x1="148" y1="122" x2="166" y2="126" />
+              <line x1="148" y1="140" x2="166" y2="144" />
+            </g>
+            <rect x="66" y="110" width="78" height="66" rx="8" fill="url(#catPlush)" stroke="#D97706" stroke-width="2" />
+            <path d="M66 110 L66 100 L78 100 L78 107 L92 107 L92 100 L106 100 L106 107 L120 107 L120 100 L134 100 L134 107 L144 107 L144 110 Z" fill="#F97316" />
+            <circle cx="105" cy="148" r="20" fill="#431407" />
+            <polygon points="88,136 93,120 101,131" fill="#431407" />
+            <polygon points="122,136 117,120 109,131" fill="#431407" />
+            <rect x="20" y="98" width="54" height="12" rx="6" fill="#FB923C" stroke="#C2410C" stroke-width="1.5" />
+            <line x1="34" y1="110" x2="34" y2="132" stroke="#78350F" stroke-width="1.5" />
+            <circle cx="34" cy="136" r="6" fill="#EC4899" />
+            <rect x="132" y="78" width="56" height="12" rx="6" fill="#FB923C" stroke="#C2410C" stroke-width="1.5" />
+            <rect x="74" y="42" width="62" height="14" rx="7" fill="#F97316" stroke="#9A3412" stroke-width="1.5" />
+            <path d="M84 42 L84 26 L94 34 L105 22 L116 34 L126 26 L126 42 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" />
+          </g>
+        </svg>
+
+        <div id="yard-pets-layer" class="yard-pets-layer"></div>
+
+        <div id="empty-yard-overlay" class="empty-yard-overlay">
+          <div class="empty-yard-card">
+            <div class="empty-paw-badge">🐾</div>
+            <h3>¡Tu jardín está listo!</h3>
+            <p>Añade a tu perro o gato (hasta 5 mascotas) para cuidar su alimentación y vacunas.</p>
+            <button id="empty-add-pet-btn" class="primary-red-btn" type="button">
+              + Añadir mascota
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <p class="yard-helper-caption">
+        💡 Toca sobre tu mascota en el jardín para abrir su ficha, dieta semanal y cartilla de vacunación.
+      </p>
+
+      <!-- Pie legal obligatorio para Google Play -->
+      <footer class="legal-footer" aria-label="Información legal y privacidad">
+        <button type="button" id="open-privacy-modal-btn" class="legal-link-btn">
+          🔒 Política de Privacidad
+        </button>
+        <span class="legal-sep">·</span>
+        <button type="button" id="open-disclaimer-modal-btn" class="legal-link-btn">
+          🩺 Aviso Veterinario e IA
+        </button>
+      </footer>
+    </main>
+
+    <!-- ==================== BOTÓN FLOTANTE DE EMI ==================== -->
+    <button
+      id="emi-fab"
+      class="emi-fab"
+      type="button"
+      aria-label="Abrir chat con Emi IA"
+    >
+      <span class="emi-fab-avatar" aria-hidden="true">
+        <svg viewBox="0 0 90 96" class="emi-fab-svg">
+          <line x1="45" y1="18" x2="45" y2="8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+          <circle cx="45" cy="6" r="5" fill="#4ADE80" />
+          <rect x="18" y="18" width="54" height="40" rx="18" fill="#FFFFFF" />
+          <rect x="24" y="25" width="42" height="26" rx="12" fill="#0F172A" />
+          <circle cx="36" cy="36" r="4" fill="#38BDF8" />
+          <circle cx="54" cy="36" r="4" fill="#38BDF8" />
+          <path d="M39 43 Q45 48 51 43" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <path d="M28 62 C28 58, 62 58, 62 62 L59 80 L31 80 Z" fill="#FFFFFF" />
+        </svg>
+      </span>
+      <span class="emi-fab-bubble">¡Hola! Soy Emi, ¿necesitas ayuda?</span>
+    </button>
+  </div>
+
+  <!-- ==================== 3. MODAL AÑADIR / EDITAR MASCOTA (3 PASOS) ==================== -->
+  <div id="wizard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wizard-title">
+    <div class="modal-card wizard-card">
+      <div class="modal-top-bar">
+        <div class="wizard-steps-indicator" id="wizard-steps-dots">
+          <span class="step-dot active"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+        <button id="close-wizard-btn" class="icon-close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <!-- PASO 1 -->
+      <div id="wizard-step-1" class="wizard-step">
+        <h2 id="wizard-title" class="wizard-heading">¿Qué tipo de peludo tienes?</h2>
+        <p class="wizard-sub">Toca una silueta para descubrir a tu compañero</p>
+
+        <div class="species-grid">
+          <button type="button" class="species-card" data-species="perro" id="select-dog-card">
+            <div class="species-visual">
+              <svg viewBox="0 0 120 120" class="species-silhouette">
+                <path d="M36 42 C22 44, 16 62, 22 76 C26 84, 34 80, 36 72 L38 86 C38 98, 82 98, 82 86 L84 72 C86 80, 94 84, 98 76 C104 62, 98 44, 84 42 C78 28, 42 28, 36 42 Z" fill="currentColor" />
+              </svg>
+              <svg viewBox="0 0 120 120" class="species-face dog-face-anim">
+                <path class="dog-ear-left" d="M34 42 C16 44, 10 68, 19 82 C25 89, 35 82, 37 68 Z" fill="#92400E" />
+                <path class="dog-ear-right" d="M86 42 C104 44, 110 68, 101 82 C95 89, 85 82, 83 68 Z" fill="#92400E" />
+                <rect x="28" y="28" width="64" height="66" rx="30" fill="#FBBF24" />
+                <ellipse cx="60" cy="70" rx="22" ry="18" fill="#FEF3C7" />
+                <g class="face-eyes">
+                  <circle cx="45" cy="54" r="5.5" fill="#1E293B" />
+                  <circle cx="46.8" cy="52" r="2" fill="#FFFFFF" />
+                  <circle cx="75" cy="54" r="5.5" fill="#1E293B" />
+                  <circle cx="76.8" cy="52" r="2" fill="#FFFFFF" />
+                </g>
+                <ellipse cx="37" cy="64" rx="5" ry="3" fill="#FB7185" opacity="0.55" />
+                <ellipse cx="83" cy="64" rx="5" ry="3" fill="#FB7185" opacity="0.55" />
+                <ellipse cx="60" cy="65" rx="7" ry="5" fill="#1E293B" />
+                <path d="M48 74 Q60 83 72 74" stroke="#1E293B" stroke-width="2.6" stroke-linecap="round" fill="none" />
+                <path class="dog-tongue" d="M55 77 L55 86 A5 5 0 0 0 65 86 L65 77 Z" fill="#FB7185" />
+              </svg>
+            </div>
+            <span class="species-label">Perro</span>
+          </button>
+
+          <button type="button" class="species-card" data-species="gato" id="select-cat-card">
+            <div class="species-visual">
+              <svg viewBox="0 0 120 120" class="species-silhouette">
+                <path d="M28 24 L46 40 C55 37, 65 37, 74 40 L92 24 L90 54 C96 64, 94 82, 82 90 C70 98, 50 98, 38 90 C26 82, 24 64, 30 54 Z" fill="currentColor" />
+              </svg>
+              <svg viewBox="0 0 120 120" class="species-face cat-face-anim">
+                <polygon class="cat-ear-left" points="28,22 50,42 28,58" fill="#F97316" />
+                <polygon points="32,29 45,42 32,52" fill="#FDBA74" />
+                <polygon class="cat-ear-right" points="92,22 70,42 92,58" fill="#F97316" />
+                <polygon points="88,29 75,42 88,52" fill="#FDBA74" />
+                <ellipse cx="60" cy="64" rx="34" ry="30" fill="#FB923C" />
+                <path d="M54 36 L54 44 M60 35 L60 45 M66 36 L66 44" stroke="#C2410C" stroke-width="2.5" stroke-linecap="round" />
+                <g class="face-eyes">
+                  <ellipse cx="45" cy="59" rx="5.5" ry="6.5" fill="#10B981" />
+                  <ellipse cx="45" cy="59" rx="2.2" ry="5" fill="#0F172A" />
+                  <circle cx="46.5" cy="56.5" r="1.6" fill="#FFFFFF" />
+                  <ellipse cx="75" cy="59" rx="5.5" ry="6.5" fill="#10B981" />
+                  <ellipse cx="75" cy="59" rx="2.2" ry="5" fill="#0F172A" />
+                  <circle cx="76.5" cy="56.5" r="1.6" fill="#FFFFFF" />
+                </g>
+                <polygon points="56,67 64,67 60,72" fill="#FB7185" />
+                <path d="M52 75 Q56 79 60 74 Q64 79 68 75" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" fill="none" />
+                <g class="cat-whiskers" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+                  <line x1="18" y1="64" x2="36" y2="66" />
+                  <line x1="18" y1="72" x2="36" y2="71" />
+                  <line x1="84" y1="66" x2="102" y2="64" />
+                  <line x1="84" y1="71" x2="102" y2="72" />
+                </g>
+              </svg>
+            </div>
+            <span class="species-label">Gato</span>
+          </button>
+        </div>
+
+        <div class="wizard-actions">
+          <button id="step1-next-btn" class="primary-red-btn full-width" type="button" disabled>
+            Continuar
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 2 -->
+      <div id="wizard-step-2" class="wizard-step hidden">
+        <h2 class="wizard-heading">Cuéntanos sobre tu mascota</h2>
+        <p class="wizard-sub" id="step2-species-hint">Completa sus datos y su última vacunación</p>
+
+        <div class="form-scroll-area">
+          <div class="form-group">
+            <label for="pet-breed">Raza</label>
+            <input type="text" id="pet-breed" placeholder="Ej. Golden Retriever, Mestizo, Común Europeo..." required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="pet-age-value">Edad</label>
+              <div class="age-input-group">
+                <input type="number" id="pet-age-value" min="0" max="40" step="1" placeholder="Ej. 3" required />
+                <select id="pet-age-unit" aria-label="Unidad de edad">
+                  <option value="años">años</option>
+                  <option value="meses">meses</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pet-weight">Peso (kg)</label>
+              <input type="number" id="pet-weight" min="0.2" max="120" step="0.1" placeholder="Ej. 12.5" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pet-health">Enfermedades, alergias o intolerancias</label>
+            <textarea
+              id="pet-health"
+              rows="2"
+              placeholder="Ej. Alergia al pollo, estómago sensible, artrosis... (deja vacío o escribe Ninguna)"
+            ></textarea>
+          </div>
+
+          <div class="vaccines-form-box">
+            <div class="vaccines-form-header">
+              <span>💉 Última fecha de vacunación</span>
+              <small>Deja en blanco si aún no se ha puesto</small>
+            </div>
+            <div id="dynamic-vaccines-inputs" class="dynamic-vaccines-inputs"></div>
+          </div>
+        </div>
+
+        <div class="wizard-actions dual-actions">
+          <button id="step2-back-btn" class="secondary-btn" type="button">Atrás</button>
+          <button id="step2-next-btn" class="primary-red-btn" type="button">Continuar</button>
+        </div>
+      </div>
+
+      <!-- PASO 3 -->
+      <div id="wizard-step-3" class="wizard-step hidden">
+        <div id="step3-avatar-preview" class="step3-avatar-preview"></div>
+        <h2 class="wizard-heading step3-title">
+          Por último, pero no menos importante. ¿Cómo se llama el peludo?
+        </h2>
+
+        <div class="form-group name-input-wrap">
+          <input
+            type="text"
+            id="pet-name-input"
+            maxlength="24"
+            placeholder="Escribe aquí su nombre..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="wizard-actions dual-actions">
+          <button id="step3-back-btn" class="secondary-btn" type="button">Atrás</button>
+          <button id="step3-finish-btn" class="primary-red-btn" type="button">Finalizar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. FICHA DE LA MASCOTA ==================== -->
+  <div id="pet-profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-pet-name">
+    <div class="modal-card profile-card">
+      <div class="profile-top-bar">
+        <button id="close-profile-btn" class="back-pill-btn" type="button">← Jardín</button>
+        <div class="profile-top-actions">
+          <button id="edit-pet-btn" class="edit-pill-btn" type="button">✏️ Editar</button>
+          <button id="delete-pet-btn" class="delete-pill-btn" type="button" title="Eliminar mascota">🗑️</button>
+        </div>
+      </div>
+
+      <div class="profile-scroll-body">
+        <div class="profile-hero">
+          <div id="profile-avatar-box" class="profile-avatar-box"></div>
+          <div class="profile-hero-info">
+            <span id="profile-species-tag" class="profile-species-tag">Perro</span>
+            <h2 id="profile-pet-name" class="profile-pet-name">Nombre</h2>
+            <p id="profile-breed-line" class="profile-breed-line">Raza</p>
+          </div>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Edad</span>
+            <strong id="profile-age-val" class="stat-value">-</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Peso</span>
+            <strong id="profile-weight-val" class="stat-value">-</strong>
+          </div>
+          <div class="stat-box full-span">
+            <span class="stat-label">Enfermedades, alergias o intolerancias</span>
+            <strong id="profile-health-val" class="stat-value health-text">Ninguna</strong>
+          </div>
+        </div>
+
+        <!-- BLOQUE 1: ALIMENTACIÓN -->
+        <section class="profile-section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>🥗 Planning de alimentación</h3>
+              <p>Menú semanal, lista de la compra y recetas adaptadas con IA</p>
+            </div>
+          </div>
+
+          <button id="generate-meal-plan-btn" class="primary-red-btn full-width" type="button">
+            ✨ Crear planning de alimentación
+          </button>
+
+          <div id="meal-plan-result" class="ai-result-container hidden"></div>
+          <p class="vet-inline-note">
+            ℹ️ Orientación nutricional generada por IA. Consulta con tu veterinario si tu mascota padece patologías o alergias severas.
+          </p>
+        </section>
+
+        <!-- BLOQUE 2: VACUNACIÓN -->
+        <section class="profile-section-card">
+          <div class="section-card-header">
+            <div>
+              <h3>💉 Cartilla de vacunación</h3>
+              <p>Calendario inteligente y recordatorios de renovación con IA</p>
+            </div>
+          </div>
+
+          <div id="profile-vaccine-alerts" class="profile-vaccine-alerts hidden"></div>
+          <div id="profile-vaccines-list" class="profile-vaccines-list"></div>
+
+          <button id="generate-vaccine-plan-btn" class="secondary-blue-btn full-width" type="button">
+            🤖 Generar planning de vacunación con IA
+          </button>
+
+          <div id="vaccine-plan-result" class="ai-result-container hidden"></div>
+          <p class="vet-inline-note">
+            ℹ️ Las fechas son estimaciones preventivas; verifica siempre la pauta oficial y normativa de rabia con tu veterinario colegiado.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. CHAT CON EMI IA ==================== -->
+  <div id="emi-chat-modal" class="modal-backdrop chat-backdrop hidden" role="dialog" aria-modal="true" aria-label="Chat con Emi IA">
+    <div class="chat-drawer">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <div class="chat-emi-badge">
+            <svg viewBox="0 0 90 96" width="32" height="32">
+              <line x1="45" y1="18" x2="45" y2="8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+              <circle cx="45" cy="6" r="5" fill="#4ADE80" />
+              <rect x="18" y="18" width="54" height="40" rx="18" fill="#FFFFFF" />
+              <rect x="24" y="25" width="42" height="26" rx="12" fill="#0F172A" />
+              <circle cx="36" cy="36" r="4" fill="#38BDF8" />
+              <circle cx="54" cy="36" r="4" fill="#38BDF8" />
+              <path d="M39 43 Q45 48 51 43" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M28 62 C28 58, 62 58, 62 62 L59 80 L31 80 Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="chat-title">Emi · Asistente MyPets</h3>
+            <span class="chat-status">● Conectado con Gemini IA</span>
+          </div>
+        </div>
+
+        <div class="chat-header-actions">
+          <button id="clear-chat-btn" class="chat-icon-btn" type="button" title="Limpiar conversación" aria-label="Limpiar conversación">🧹</button>
+          <button id="toggle-api-settings-btn" class="chat-icon-btn" type="button" title="Configurar API Key opcional" aria-label="Configurar API Key">⚙️</button>
+          <button id="close-chat-btn" class="chat-icon-btn" type="button" aria-label="Cerrar chat">✕</button>
+        </div>
+      </div>
+
+      <div id="api-key-panel" class="api-key-panel hidden">
+        <p>
+          Por defecto MyPets usa la variable segura <code>GEMINI_API_KEY</code> en Netlify. Si estás probando en local, puedes pegar tu clave aquí:
+        </p>
+        <div class="api-key-row">
+          <input type="password" id="custom-gemini-key" placeholder="AIzaSy..." />
+          <button id="save-gemini-key-btn" type="button">Guardar</button>
+        </div>
+      </div>
+
+      <div id="chat-messages" class="chat-messages">
+        <div class="chat-msg bot">
+          <div class="msg-bubble">
+            ¡Hola! Soy <strong>Emi</strong> 🐾. Conozco los datos de tus mascotas en <strong>MyPets</strong>. Pregúntame sobre alimentación, vacunas, síntomas leves o consejos de cuidado.
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-quick-chips" id="chat-quick-chips">
+        <button type="button" class="quick-chip" data-prompt="Revisa las vacunas de mis mascotas y dime qué toca renovar pronto.">💉 Revisar vacunas</button>
+        <button type="button" class="quick-chip" data-prompt="Dame ideas de premios saludables teniendo en cuenta las alergias de mis mascotas.">🦴 Snacks saludables</button>
+        <button type="button" class="quick-chip" data-prompt="Dame consejos de cuidado diario según la raza y edad de mis mascotas.">🩺 Consejos por raza</button>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="Escribe tu consulta para Emi..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="chat-send-btn" class="chat-send-btn" aria-label="Enviar mensaje">
+          Enviar
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MODAL INSTALAR APP EN ESCRITORIO ==================== -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card install-card">
+      <div class="modal-top-bar">
+        <h2 id="install-modal-title" class="wizard-heading" style="margin:0;">📲 Instalar MyPets</h2>
+        <button id="close-install-btn" class="icon-close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="wizard-sub" style="text-align:left; margin-top:6px;">
+        Ancla <strong>MyPets</strong> en tu pantalla de inicio para abrirla a pantalla completa como una app nativa.
+      </p>
+
+      <div id="native-pwa-install-box" class="native-pwa-box hidden">
+        <button id="trigger-native-install-btn" class="primary-red-btn full-width" type="button">
+          ⚡ Instalar app ahora con 1 toque
+        </button>
+      </div>
+
+      <div class="install-tabs">
+        <button type="button" class="install-tab active" data-os="ios">🍎 iPhone / iPad (Apple)</button>
+        <button type="button" class="install-tab" data-os="android">🤖 Android (Chrome)</button>
+      </div>
+
+      <div id="install-guide-ios" class="install-guide-panel">
+        <ol class="install-steps-list">
+          <li><strong>1. Abre en Safari:</strong> Asegúrate de visitar esta web desde el navegador <strong>Safari</strong> en tu iPhone o iPad.</li>
+          <li><strong>2. Pulsa Compartir:</strong> Toca el icono de compartir <strong>(cuadrado con flecha hacia arriba ⬆️)</strong> en la barra inferior o superior.</li>
+          <li><strong>3. Añadir a pantalla de inicio:</strong> Desliza hacia abajo en el menú y selecciona <strong>«Añadir a pantalla de inicio»</strong>.</li>
+          <li><strong>4. Confirma:</strong> Pulsa <strong>«Añadir»</strong> arriba a la derecha y verás el icono rojo de <strong>MyPets</strong> en tu escritorio.</li>
+        </ol>
+      </div>
+
+      <div id="install-guide-android" class="install-guide-panel hidden">
+        <ol class="install-steps-list">
+          <li><strong>1. Abre en Google Chrome:</strong> Entra en la web desde <strong>Chrome</strong> en tu móvil o tablet Android.</li>
+          <li><strong>2. Abre el menú:</strong> Pulsa el botón de los <strong>tres puntos (⋮)</strong> en la esquina superior derecha.</li>
+          <li><strong>3. Instalar aplicación:</strong> Toca en <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong>.</li>
+          <li><strong>4. Confirma:</strong> Pulsa <strong>«Instalar»</strong> y <strong>MyPets</strong> aparecerá junto a tus demás apps.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL POLÍTICA DE PRIVACIDAD ==================== -->
+  <div id="privacy-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="modal-card legal-modal-card">
+      <div class="modal-top-bar">
+        <h2 id="privacy-modal-title" class="wizard-heading" style="margin:0;">🔒 Política de Privacidad</h2>
+        <button id="close-privacy-btn" class="icon-close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="legal-scroll-body">
+        <p><strong>Responsable:</strong> DailyApps Studio · Aplicación <strong>MyPets</strong>.</p>
+        <p><strong>1. Almacenamiento local en tu dispositivo:</strong> Los perfiles de tus mascotas (nombre, especie, raza, edad, peso, alergias, fechas de vacunas y plannings guardados) se almacenan exclusivamente en la memoria local de tu teléfono o navegador (<code>localStorage</code>). DailyApps Studio no dispone de servidores propios con bases de datos de usuarios ni exige registro con correo o contraseña.</p>
+        <p><strong>2. Uso de Inteligencia Artificial (Google Gemini API):</strong> Cuando solicitas un planning de alimentación, un calendario de vacunación o envías una consulta en el chat con Emi, los datos básicos de tus mascotas (sin datos personales identificativos del dueño) y el texto de tu consulta se envían de forma cifrada mediante HTTPS a nuestro puente seguro en Netlify (<code>mypetsapp.netlify.app</code>) y a la API de Google Gemini únicamente para generar la respuesta en tiempo real.</p>
+        <p><strong>3. Publicidad y rastreo:</strong> MyPets no incluye SDKs publicitarios ni vende o cede datos a terceros.</p>
+        <p><strong>4. Control y borrado de datos:</strong> Puedes editar o eliminar cualquier mascota en cualquier momento desde su ficha, o borrar todos los datos desinstalando la app o limpiando el almacenamiento del navegador.</p>
+        <p class="legal-url-box">
+          Versión web pública para Google Play:<br />
+          <a href="https://mypetsapp.netlify.app/privacidad.html" target="_blank" rel="noopener noreferrer">https://mypetsapp.netlify.app/privacidad.html</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. MODAL AVISO VETERINARIO E IA ==================== -->
+  <div id="disclaimer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="disclaimer-modal-title">
+    <div class="modal-card legal-modal-card">
+      <div class="modal-top-bar">
+        <h2 id="disclaimer-modal-title" class="wizard-heading" style="margin:0;">🩺 Aviso Veterinario e IA</h2>
+        <button id="close-disclaimer-btn" class="icon-close-btn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="legal-scroll-body">
+        <p><strong>Carácter exclusivamente informativo:</strong> Los menús semanales, recetas caseras, estimaciones de vacunación y respuestas ofrecidas por <strong>Emi IA</strong> dentro de <strong>MyPets</strong> tienen una finalidad estrictamente educativa y orientativa.</p>
+        <p><strong>No sustituye al veterinario:</strong> Esta aplicación no realiza diagnósticos médicos ni emite prescripciones clínicas. Antes de realizar cambios importantes en la dieta de tu mascota —especialmente si presenta alergias, intolerancias, enfermedades crónicas, gestación o es cachorro/senior— consulta siempre con un <strong>veterinario colegiado</strong>.</p>
+        <p><strong>Urgencias y normativa legal:</strong> Ante síntomas graves, ingestión de sustancias tóxicas o emergencias, acude inmediatamente a una clínica veterinaria. La periodicidad de vacunas obligatorias (como la rabia) puede variar según la legislación de cada comunidad autónoma o país.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    setTimeout(function () {
+      var s = document.getElementById('splash-screen');
+      var a = document.getElementById('app-shell');
+      if (s && !s.classList.contains('fade-out')) {
+        s.classList.add('fade-out');
+        if (a) a.classList.remove('hidden');
+      }
+    }, 3200);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1820 @@
+/* ==========================================================================
+   MyPets · DailyApps Studio
+   Estilos principales, animaciones de mascotas y zonas seguras para Netlify
+   ========================================================================== */
+
+:root {
+  --brand-red: #dc1c24;
+  --brand-red-dark: #b91c1c;
+  --brand-red-soft: #fef2f2;
+  --emi-blue: #1d63ed;
+  --emi-blue-dark: #1e40af;
+  --emi-blue-soft: #eff6ff;
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+  --surface-bg: #f4f7fb;
+  --surface-white: #ffffff;
+  --border-light: #e2e8f0;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 20px 42px rgba(15, 23, 42, 0.16);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--surface-bg);
+  color: var(--ink-900);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   1. PANTALLA DE CARGA (SPLASH SCREEN)
+   ========================================================================== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+  cursor: pointer;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-34px);
+  text-align: center;
+}
+
+.splash-logo-wrap {
+  width: 118px;
+  height: 118px;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(220, 28, 36, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: splashLogoPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splash-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 23px;
+}
+
+.splash-title {
+  margin: 18px 0 4px;
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink-900);
+}
+
+.splash-subtitle {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink-500);
+}
+
+.splash-loader {
+  margin-top: 20px;
+  width: 140px;
+  height: 5px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.splash-loader-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand-red), #f97316);
+  animation: splashProgress 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Robot Emi en pantalla de carga: elevado (bottom: 104px) para no solaparse con
+   la marca de agua inferior derecha de Netlify */
+.splash-emi-container {
+  position: fixed;
+  left: 16px;
+  bottom: 104px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.emi-robot-animated {
+  width: 68px;
+  height: 74px;
+  flex-shrink: 0;
+  animation: emiFloat 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(29, 99, 237, 0.2));
+}
+
+.emi-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.emi-wave-arm {
+  transform-origin: 64px 65px;
+  animation: emiWave 1.1s ease-in-out infinite alternate;
+}
+
+.emi-eyes {
+  transform-origin: 45px 36px;
+  animation: emiBlink 3.8s infinite;
+}
+
+.emi-antenna-glow {
+  animation: antennaPulse 1.6s ease-in-out infinite;
+}
+
+.splash-emi-bubble {
+  background: var(--emi-blue);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 700;
+  padding: 13px 18px;
+  border-radius: 18px;
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 10px 24px rgba(29, 99, 237, 0.28);
+  max-width: calc(100% - 82px);
+}
+
+/* ==========================================================================
+   2. SHELL PRINCIPAL, CABECERA Y BANNER DAILYAPPS STUDIO
+   ========================================================================== */
+.app-shell {
+  max-width: 560px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--surface-bg);
+  padding-bottom: 145px; /* Espacio inferior generoso para Emi flotante y Netlify */
+  position: relative;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  background: var(--surface-bg);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(220, 28, 36, 0.16);
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-app-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ink-900);
+}
+
+.header-studio-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.install-desktop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 7px 12px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.install-desktop-btn:active {
+  transform: scale(0.97);
+}
+
+.install-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.install-btn-text {
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink-900);
+}
+
+/* Banner Universo DailyApps Studio */
+.banner-wrapper {
+  padding: 2px 16px 10px;
+}
+
+.dailyapps-banner-link {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  background: #131b2e;
+  line-height: 0;
+}
+
+.dailyapps-banner-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+.dailyapps-banner-link:active {
+  transform: scale(0.99);
+}
+
+.dailyapps-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Alerta global de vacunación próxima */
+.global-vaccine-alert {
+  margin: 0 16px 12px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-left: 4px solid #f59e0b;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   3. ESCENA DEL JARDÍN AMERICANO Y MASCOTAS ANIMADAS
+   ========================================================================== */
+.main-content {
+  padding: 0 16px;
+}
+
+.yard-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.yard-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yard-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.pet-counter-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.add-pet-pill-btn {
+  background: var(--brand-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(220, 28, 36, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.add-pet-pill-btn:hover {
+  background: var(--brand-red-dark);
+}
+
+.add-pet-pill-btn:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: default;
+}
+
+.backyard-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3.35;
+  min-height: 340px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 2px solid #ffffff;
+  background: #bae6fd;
+}
+
+.backyard-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Nubes animadas suaves */
+.yard-cloud-1 {
+  animation: cloudDriftSlow 28s linear infinite;
+}
+
+.yard-cloud-2 {
+  animation: cloudDriftFast 22s linear infinite;
+}
+
+/* Capa de mascotas en el césped */
+.yard-pets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.yard-pet-slot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.yard-pet-slot:hover,
+.yard-pet-slot:active {
+  transform: translate(-50%, -54%) scale(1.06);
+}
+
+.yard-pet-figure {
+  width: 82px;
+  height: 82px;
+  transform-origin: bottom center;
+  animation: petBreathe 3.2s ease-in-out infinite;
+  filter: drop-shadow(0 6px 8px rgba(20, 83, 45, 0.32));
+}
+
+.yard-pet-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.yard-pet-eyes {
+  transform-origin: center;
+  animation: petBlink 4.4s infinite;
+}
+
+/* Collar visual con placa del nombre */
+.yard-pet-collar-tag {
+  margin-top: -6px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  color: var(--ink-900);
+  border: 2px solid var(--brand-red);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 112px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.collar-medal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+}
+
+.collar-alert-badge {
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Estado vacío inicial sobre el césped */
+.empty-yard-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 18px;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.34), transparent 55%);
+}
+
+.empty-yard-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 16px 18px;
+  text-align: center;
+  max-width: 310px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.empty-paw-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--brand-red-soft);
+  color: var(--brand-red);
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.empty-yard-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.empty-yard-card p {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-500);
+}
+
+.yard-helper-caption {
+  margin: 10px 4px 0;
+  font-size: 0.76rem;
+  color: var(--ink-500);
+  text-align: center;
+}
+
+/* ==========================================================================
+   4. BOTÓN FLOTANTE DE EMI EN PANTALLA PRINCIPAL (ZONA SEGURA NETLIFY)
+   ========================================================================== */
+.emi-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 78px; /* Elevado sobre la marca de agua inferior derecha de Netlify */
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  max-width: calc(100vw - 32px);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.emi-fab:hover {
+  transform: translateY(-2px);
+}
+
+.emi-fab-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(29, 99, 237, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 5px;
+}
+
+.emi-fab-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.emi-fab-bubble {
+  background: #ffffff;
+  color: var(--ink-900);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 11px 15px;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+  border: 1px solid var(--border-light);
+  text-align: left;
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   5. BOTONES GENERALES Y MODALES
+   ========================================================================== */
+.primary-red-btn {
+  background: linear-gradient(135deg, #ef4444, var(--brand-red));
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 20px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(220, 28, 36, 0.28);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.primary-red-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.primary-red-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.secondary-blue-btn {
+  background: linear-gradient(135deg, #2563eb, var(--emi-blue));
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(29, 99, 237, 0.25);
+}
+
+.secondary-btn {
+  background: #f1f5f9;
+  color: var(--ink-700);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+@media (min-width: 560px) {
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90dvh;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.icon-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #f1f5f9;
+  color: var(--ink-700);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   6. ASISTENTE DE AÑADIR MASCOTA (3 PASOS + SILUETA -> ROSTRO ANIMADO)
+   ========================================================================== */
+.wizard-steps-indicator {
+  display: flex;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 24px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  transition: background 0.25s ease, width 0.25s ease;
+}
+
+.step-dot.active {
+  width: 36px;
+  background: var(--brand-red);
+}
+
+.wizard-heading {
+  margin: 4px 0 4px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink-900);
+}
+
+.wizard-sub {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  color: var(--ink-500);
+  text-align: center;
+}
+
+.species-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.species-card {
+  background: #f8fafc;
+  border: 2.5px solid var(--border-light);
+  border-radius: 22px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.species-card:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+
+.species-card.selected {
+  background: var(--brand-red-soft);
+  border-color: var(--brand-red);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(220, 28, 36, 0.16);
+}
+
+.species-visual {
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+.species-silhouette,
+.species-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.species-silhouette {
+  color: #94a3b8;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.species-face {
+  opacity: 0;
+  transform: scale(0.55) rotate(-8deg);
+  pointer-events: none;
+}
+
+/* Al pinchar la silueta, se transforma en el rostro ilustrado animado */
+.species-card.selected .species-silhouette {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+.species-card.selected .species-face {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.dog-ear-left {
+  transform-origin: 34px 42px;
+  animation: earWiggleLeft 1.6s ease-in-out infinite alternate;
+}
+
+.dog-ear-right {
+  transform-origin: 86px 42px;
+  animation: earWiggleRight 1.6s ease-in-out infinite alternate;
+}
+
+.dog-tongue {
+  transform-origin: 60px 77px;
+  animation: dogPant 0.9s ease-in-out infinite alternate;
+}
+
+.cat-whiskers {
+  transform-origin: 60px 68px;
+  animation: catWhiskerTwitch 2.2s ease-in-out infinite alternate;
+}
+
+.face-eyes {
+  transform-origin: 60px 56px;
+  animation: petBlink 3.6s infinite;
+}
+
+.species-label {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+/* Paso 2: Formulario de datos y vacunas */
+.form-scroll-area {
+  overflow-y: auto;
+  padding-right: 4px;
+  max-height: 56dvh;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink-900);
+  background: #f8fafc;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--brand-red);
+  background: #ffffff;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 10px;
+}
+
+.age-input-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.vaccines-form-box {
+  background: #f8fafc;
+  border: 1.5px solid var(--border-light);
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.vaccines-form-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.vaccines-form-header span {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.vaccines-form-header small {
+  font-size: 0.72rem;
+  color: var(--ink-500);
+}
+
+.vaccine-input-item {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.vaccine-input-item:last-child {
+  margin-bottom: 0;
+}
+
+.vaccine-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.vaccine-item-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.vaccine-item-freq {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--emi-blue);
+}
+
+.vaccine-input-item input[type='date'] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  color: var(--ink-900);
+}
+
+.wizard-actions {
+  margin-top: 14px;
+}
+
+.dual-actions {
+  display: grid;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: 10px;
+}
+
+/* Paso 3: Nombre del peludo */
+.step3-avatar-preview {
+  width: 106px;
+  height: 106px;
+  margin: 0 auto 10px;
+}
+
+.step3-title {
+  font-size: 1.16rem;
+  line-height: 1.32;
+  margin-bottom: 16px;
+}
+
+.name-input-wrap input {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 15px;
+  border-width: 2px;
+}
+
+/* ==========================================================================
+   7. FICHA DE LA MASCOTA (DIETA SEMANAL + CARTILLA DE VACUNACIÓN IA)
+   ========================================================================== */
+.profile-card {
+  max-height: 92dvh;
+  padding: 16px;
+}
+
+.profile-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.back-pill-btn {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  cursor: pointer;
+}
+
+.profile-top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-pill-btn {
+  background: var(--emi-blue-soft);
+  color: var(--emi-blue);
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-pill-btn {
+  background: var(--brand-red-soft);
+  border: 1px solid #fecaca;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.profile-scroll-body {
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #fef2f2, #fff7ed);
+  border: 1px solid #fed7aa;
+  border-radius: 20px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.profile-avatar-box {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+}
+
+.profile-species-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--brand-red);
+  color: #ffffff;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.profile-pet-name {
+  margin: 4px 0 2px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.profile-breed-line {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.profile-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.stat-box.full-span {
+  grid-column: 1 / -1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.health-text {
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.profile-section-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: 20px;
+  padding: 15px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-card-header h3 {
+  margin: 0 0 3px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.section-card-header p {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+/* Alertas y tarjetas de vacunas */
+.profile-vaccine-alerts {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid #dc2626;
+  color: #991b1b;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.profile-vaccines-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vaccine-record-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 13px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vaccine-record-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vaccine-record-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.vaccine-status-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.status-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-overdue {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-none {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.vaccine-record-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--ink-500);
+}
+
+.mark-today-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--emi-blue);
+  cursor: pointer;
+}
+
+/* Resultados generados por Gemini IA */
+.ai-result-container {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-700);
+}
+
+.ai-result-container h4 {
+  margin: 12px 0 6px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+
+.ai-result-container h4:first-child {
+  margin-top: 0;
+}
+
+.ai-result-container ul,
+.ai-result-container ol {
+  margin: 4px 0 10px;
+  padding-left: 18px;
+}
+
+.ai-result-container li {
+  margin-bottom: 4px;
+}
+
+.ai-loading-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--emi-blue);
+}
+
+.spinner-dot {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #bfdbfe;
+  border-top-color: var(--emi-blue);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+/* ==========================================================================
+   8. CHAT CON EMI IA (CON BARRA INFERIOR ELEVADA PARA NETLIFY WATERMARK)
+   ========================================================================== */
+.chat-backdrop {
+  padding: 0;
+  align-items: flex-end;
+}
+
+.chat-drawer {
+  width: 100%;
+  max-width: 560px;
+  height: 88dvh;
+  background: #ffffff;
+  border-top-left-radius: 26px;
+  border-top-right-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: modalSlideUp 0.28s ease;
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #1d63ed, #1e40af);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-emi-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.chat-status {
+  font-size: 0.72rem;
+  color: #bbf7d0;
+  font-weight: 600;
+}
+
+.chat-header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.chat-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.api-key-panel {
+  background: #eff6ff;
+  border-bottom: 1px solid #bfdbfe;
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  color: var(--ink-700);
+}
+
+.api-key-panel p {
+  margin: 0 0 8px;
+}
+
+.api-key-row {
+  display: flex;
+  gap: 8px;
+}
+
+.api-key-row input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #93c5fd;
+  border-radius: 9px;
+  font-size: 0.8rem;
+}
+
+.api-key-row button {
+  background: var(--emi-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8fafc;
+}
+
+.chat-msg {
+  display: flex;
+  max-width: 86%;
+}
+
+.chat-msg.bot {
+  align-self: flex-start;
+}
+
+.chat-msg.user {
+  align-self: flex-end;
+}
+
+.msg-bubble {
+  padding: 11px 14px;
+  border-radius: 18px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.chat-msg.bot .msg-bubble {
+  background: #ffffff;
+  color: var(--ink-900);
+  border: 1px solid var(--border-light);
+  border-bottom-left-radius: 5px;
+}
+
+.chat-msg.user .msg-bubble {
+  background: var(--emi-blue);
+  color: #ffffff;
+  border-bottom-right-radius: 5px;
+}
+
+.chat-quick-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 14px;
+  background: #ffffff;
+  border-top: 1px solid var(--border-light);
+}
+
+.quick-chip {
+  flex-shrink: 0;
+  background: #f1f5f9;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+/* IMPORTANTE: padding-bottom elevado (80px) para que la barra de escritura y el botón
+   Enviar queden SIEMPRE por encima de la marca de agua "Powered by Netlify" */
+.chat-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px calc(80px + env(safe-area-inset-bottom, 0px));
+  background: #ffffff;
+  border-top: 1px solid var(--border-light);
+}
+
+.chat-input-bar input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-light);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: #f8fafc;
+}
+
+.chat-input-bar input:focus {
+  outline: none;
+  border-color: var(--emi-blue);
+  background: #ffffff;
+}
+
+.chat-send-btn {
+  background: var(--emi-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   9. MODAL INSTALAR APP EN ESCRITORIO (iOS Y ANDROID)
+   ========================================================================== */
+.install-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.install-tab {
+  border: none;
+  background: transparent;
+  padding: 9px 10px;
+  border-radius: 11px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+.install-tab.active {
+  background: #ffffff;
+  color: var(--ink-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.install-steps-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
+.install-steps-list li {
+  margin-bottom: 10px;
+}
+
+.native-pwa-box {
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   10. KEYFRAMES DE ANIMACIÓN
+   ========================================================================== */
+@keyframes splashLogoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splashProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes emiFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes emiWave {
+  0% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes emiBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes antennaPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translateX(-40px);
+  }
+  50% {
+    transform: translateX(45px);
+  }
+  100% {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes cloudDriftFast {
+  0% {
+    transform: translateX(35px);
+  }
+  50% {
+    transform: translateX(-45px);
+  }
+  100% {
+    transform: translateX(35px);
+  }
+}
+
+@keyframes petBreathe {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(1.038) scaleX(0.985);
+  }
+}
+
+@keyframes petBlink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes earWiggleLeft {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes earWiggleRight {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes dogPant {
+  0% {
+    transform: scaleY(0.85);
+  }
+  100% {
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes catWhiskerTwitch {
+  0% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes modalSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==========================================================================
+   11. PIE LEGAL, AVISOS VETERINARIOS Y AJUSTES PARA APP NATIVA (GOOGLE PLAY)
+   ========================================================================== */
+.legal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 12px;
+}
+
+.legal-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--ink-500);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-link-btn:hover {
+  color: var(--ink-900);
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.legal-sep {
+  color: var(--ink-400);
+  font-size: 0.8rem;
+}
+
+.vet-inline-note {
+  margin: 10px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--ink-500);
+}
+
+.legal-modal-card {
+  max-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-scroll-body {
+  overflow-y: auto;
+  margin-top: 10px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-700);
+}
+
+.legal-scroll-body p {
+  margin: 0 0 11px;
+}
+
+.legal-url-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+}
+
+.legal-url-box a {
+  color: var(--emi-blue);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+/* Ajustes cuando la app corre instalada / empaquetada en Google Play (sin marca de agua Netlify) */
+body.is-native-app #open-install-btn,
+body.is-native-app #toggle-api-settings-btn,
+body.is-native-app #api-key-panel {
+  display: none !important;
+}
+
+body.is-native-app .app-shell {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-native-app .splash-emi-container {
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-native-app .emi-fab {
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+body.is-native-app .chat-input-bar {
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
